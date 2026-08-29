@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ma Finance · Gestion pro & perso</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* ============================================================
+       PALETTE PROFESSIONNELLE – SECTEUR FINANCES
+       Couleurs principales :
+         - Bleu nuit (trust)    : #0B1E33
+         - Bleu marine (sérieux): #1A365D
+         - Bleu électrique (CTA): #2B6CB0
+         - Or (valeur / premium): #C9A84C
+         - Gris perle (élégant) : #F0F2F5
+         - Blanc cassé          : #FBFCFE
+         - Texte principal      : #1E293B
+         - Texte secondaire     : #475569
+         - WhatsApp green       : #25D366
+    ============================================================ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* Focus visible pour l'accessibilité clavier */
+    :focus-visible {
+      outline: 3px solid #C9A84C;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    body {
+      background: #F0F2F5;
+      color: #1E293B;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* --------------------------------------------- */
+    /* HEADER                                        */
+    /* --------------------------------------------- */
+    header {
+      background: #FBFCFE;
+      box-shadow: 0 4px 16px rgba(11, 30, 51, 0.06);
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(8px);
+      background: rgba(251, 252, 254, 0.92);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+    }
+
+    .header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.8rem;
+      letter-spacing: -0.02em;
+      color: #0B1E33;
+    }
+
+    .logo i {
+      color: #C9A84C;
+      font-size: 2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-weight: 500;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #1A365D;
+      transition: color 0.2s, background 0.2s;
+      font-size: 1rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .nav-links a:hover {
+      color: #C9A84C;
+    }
+
+    .nav-links a:focus-visible {
+      outline: 3px solid #C9A84C;
+      outline-offset: 2px;
+      background: rgba(201, 168, 76, 0.08);
+    }
+
+    .btn-outline {
+      border: 1.5px solid #2B6CB0;
+      background: transparent;
+      color: #2B6CB0;
+      padding: 8px 22px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      background: #2B6CB0;
+      color: #FBFCFE;
+    }
+
+    .btn-outline:focus-visible {
+      outline: 3px solid #C9A84C;
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: #2B6CB0;
+      border: none;
+      color: #FBFCFE;
+      padding: 12px 32px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background 0.2s;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(43, 108, 176, 0.30);
+    }
+
+    .btn-primary:hover {
+      background: #1A365D;
+    }
+
+    .btn-primary:focus-visible {
+      outline: 3px solid #C9A84C;
+      outline-offset: 2px;
+    }
+
+    /* Bouton WhatsApp */
+    .btn-whatsapp {
+      background: #25D366;
+      border: none;
+      color: #fff;
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.2s;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.30);
+      text-decoration: none;
+    }
+
+    .btn-whatsapp:hover {
+      background: #1da851;
+      transform: scale(1.02);
+    }
+
+    .btn-whatsapp:focus-visible {
+      outline: 3px solid #C9A84C;
+      outline-offset: 2px;
+    }
+
+    /* --------------------------------------------- */
+    /* HERO                                          */
+    /* --------------------------------------------- */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 60px 0 40px;
+      gap: 40px;
+    }
+
+    .hero-content {
+      flex: 1 1 400px;
+    }
+
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #0B1E33;
+    }
+
+    .hero-content h1 span {
+      color: #C9A84C;
+      background: linear-gradient(145deg, #C9A84C, #b8953a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-content p {
+      font-size: 1.25rem;
+      color: #475569;
+      margin: 20px 0 32px;
+      max-width: 540px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 20px;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0B1E33;
+    }
+
+    .stat-label {
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    .hero-image {
+      flex: 1 1 380px;
+      background: linear-gradient(145deg, #E8EDF4, #D5DDE8);
+      padding: 24px;
+      border-radius: 40px;
+      text-align: center;
+      box-shadow: 0 20px 40px -12px rgba(11, 30, 51, 0.12);
+      border: 1px solid rgba(201, 168, 76, 0.15);
+    }
+
+    .hero-image i {
+      font-size: 9rem;
+      color: #C9A84C;
+      opacity: 0.9;
+    }
+
+    .hero-image .badge {
+      background: #FBFCFE;
+      padding: 12px 20px;
+      border-radius: 60px;
+      display: inline-block;
+      margin-top: 16px;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+      color: #1A365D;
+    }
+
+    .hero-image .badge i {
+      font-size: 1rem;
+      color: #2B6CB0;
+    }
+
+    /* --------------------------------------------- */
+    /* SECTIONS                                      */
+    /* --------------------------------------------- */
+    section {
+      padding: 60px 0;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 16px;
+      color: #0B1E33;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #475569;
+      max-width: 640px;
+      margin: 0 auto 48px;
+      font-size: 1.15rem;
+    }
+
+    /* cartes */
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+
+    .card {
+      background: #FBFCFE;
+      border-radius: 28px;
+      padding: 32px 28px;
+      box-shadow: 0 8px 24px rgba(11, 30, 51, 0.04);
+      transition: all 0.25s;
+      border: 1px solid rgba(26, 54, 93, 0.06);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(201, 168, 76, 0.25);
+      box-shadow: 0 20px 32px -12px rgba(43, 108, 176, 0.10);
+    }
+
+    .card:focus-visible {
+      outline: 3px solid #C9A84C;
+      outline-offset: 2px;
+    }
+
+    .card-icon {
+      background: rgba(43, 108, 176, 0.08);
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: #2B6CB0;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: #0B1E33;
+    }
+
+    .card p {
+      color: #475569;
+      margin-bottom: 20px;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    .card ul li {
+      padding: 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #1E293B;
+    }
+
+    .card ul li i {
+      color: #C9A84C;
+      font-size: 0.9rem;
+      width: 20px;
+    }
+
+    .badge-pro {
+      background: rgba(201, 168, 76, 0.15);
+      color: #b8953a;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 40px;
+      letter-spacing: 0.3px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    .badge-international {
+      background: rgba(43, 108, 176, 0.08);
+      color: #1A365D;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 16px;
+      border-radius: 40px;
+      display: inline-block;
+      margin-bottom: 12px;
+      border: 1px solid rgba(43, 108, 176, 0.15);
+    }
+
+    /* tableau de bord fictif */
+    .dashboard-mock {
+      background: #FBFCFE;
+      border-radius: 32px;
+      padding: 28px 24px;
+      border: 1px solid rgba(26, 54, 93, 0.06);
+      box-shadow: 0 12px 30px -8px rgba(11, 30, 51, 0.04);
+      margin: 20px 0 10px;
+    }
+
+    .dashboard-mock .row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .dash-item {
+      background: #F0F2F5;
+      padding: 18px 22px;
+      border-radius: 24px;
+      flex: 1 1 120px;
+      border: 1px solid rgba(26, 54, 93, 0.04);
+    }
+
+    .dash-item .label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #64748b;
+    }
+
+    .dash-item .value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #0B1E33;
+    }
+
+    .dash-item .change {
+      color: #16a34a;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    /* témoignages */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: #FBFCFE;
+      padding: 28px 22px;
+      border-radius: 28px;
+      border: 1px solid rgba(26, 54, 93, 0.06);
+    }
+
+    .testimonial-card i {
+      color: #C9A84C;
+      font-size: 1rem;
+      letter-spacing: 2px;
+    }
+
+    .testimonial-card p {
+      font-style: italic;
+      margin: 16px 0;
+      color: #1E293B;
+    }
+
+    .testimonial-card .author {
+      font-weight: 600;
+      color: #0B1E33;
+    }
+
+    .testimonial-card .role {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    /* CTA */
+    .cta-section {
+      background: linear-gradient(145deg, #0B1E33, #1A365D);
+      border-radius: 48px;
+      padding: 56px 40px;
+      color: #FBFCFE;
+      text-align: center;
+      margin: 40px 0 20px;
+      border: 1px solid rgba(201, 168, 76, 0.20);
+      box-shadow: 0 20px 40px -12px rgba(11, 30, 51, 0.30);
+    }
+
+    .cta-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      color: #FBFCFE;
+    }
+
+    .cta-section p {
+      color: #cbd5e1;
+      max-width: 480px;
+      margin: 0 auto 32px;
+      font-size: 1.1rem;
+    }
+
+    .cta-section .btn-primary {
+      background: #C9A84C;
+      color: #0B1E33;
+      box-shadow: 0 8px 24px rgba(201, 168, 76, 0.30);
+    }
+
+    .cta-section .btn-primary:hover {
+      background: #b8953a;
+      color: #0B1E33;
+    }
+
+    /* --------------------------------------------- */
+    /* FORMULAIRE                                    */
+    /* --------------------------------------------- */
+    .form-section {
+      background: #FBFCFE;
+      border-radius: 40px;
+      padding: 48px 40px;
+      box-shadow: 0 8px 30px rgba(11, 30, 51, 0.04);
+      border: 1px solid rgba(26, 54, 93, 0.06);
+      margin: 40px 0 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px 32px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #1A365D;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-group label i {
+      color: #C9A84C;
+      font-size: 0.9rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 1.5px solid #E2E8F0;
+      font-size: 1rem;
+      transition: border 0.2s, box-shadow 0.2s;
+      background: #FBFCFE;
+      width: 100%;
+    }
+
+    .form-group input:focus-visible,
+    .form-group select:focus-visible,
+    .form-group textarea:focus-visible {
+      outline: 3px solid #C9A84C;
+      outline-offset: 2px;
+      border-color: #2B6CB0;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-group .hint {
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    .form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: flex-end;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .form-actions .btn-primary {
+      background: #2B6CB0;
+      color: #FBFCFE;
+    }
+
+    .form-actions .btn-primary:hover {
+      background: #1A365D;
+    }
+
+    .form-actions .btn-outline {
+      border-color: #2B6CB0;
+      color: #2B6CB0;
+    }
+
+    .form-actions .btn-outline:hover {
+      background: #2B6CB0;
+      color: #FBFCFE;
+    }
+
+    /* --------------------------------------------- */
+    /* SECTION CONTACT – WhatsApp & localisation     */
+    /* --------------------------------------------- */
+    .contact-info-section {
+      background: #FBFCFE;
+      border-radius: 40px;
+      padding: 40px 40px 48px;
+      border: 1px solid rgba(26, 54, 93, 0.06);
+      margin: 20px 0 40px;
+      box-shadow: 0 8px 30px rgba(11, 30, 51, 0.04);
+    }
+
+    .contact-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .contact-info-item {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-info-item h3 {
+      font-size: 1.4rem;
+      color: #0B1E33;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .contact-info-item h3 i {
+      color: #C9A84C;
+      font-size: 1.6rem;
+    }
+
+    .contact-info-item p {
+      color: #475569;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .contact-info-item .highlight {
+      color: #0B1E33;
+      font-weight: 600;
+    }
+
+    .contact-info-item .whatsapp-number {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #25D366;
+      letter-spacing: 0.5px;
+    }
+
+    .contact-info-item .btn-whatsapp {
+      align-self: flex-start;
+      margin-top: 8px;
+    }
+
+    .contact-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(37, 211, 102, 0.08);
+      padding: 6px 16px;
+      border-radius: 40px;
+      color: #1da851;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border: 1px solid rgba(37, 211, 102, 0.15);
+    }
+
+    /* toast */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #0B1E33;
+      color: #FBFCFE;
+      padding: 18px 32px;
+      border-radius: 60px;
+      box-shadow: 0 12px 32px rgba(11, 30, 51, 0.20);
+      font-weight: 500;
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.4s ease;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid rgba(201, 168, 76, 0.20);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast i {
+      color: #C9A84C;
+      font-size: 1.4rem;
+    }
+
+    /* footer */
+    footer {
+      padding: 40px 0 28px;
+      border-top: 1px solid rgba(26, 54, 93, 0.08);
+      margin-top: 20px;
+      color: #475569;
+      background: #FBFCFE;
+    }
+
+    .footer-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: #475569;
+      transition: color 0.2s;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .footer-links a:hover {
+      color: #C9A84C;
+    }
+
+    .footer-links a:focus-visible {
+      outline: 3px solid #C9A84C;
+      outline-offset: 2px;
+    }
+
+    .social i {
+      font-size: 1.4rem;
+      margin-left: 16px;
+      color: #64748b;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+
+    .social i:hover {
+      color: #C9A84C;
+    }
+
+    .social i:focus-visible {
+      outline: 3px solid #C9A84C;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    /* responsive */
+    @media (max-width: 760px) {
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      .hero-stats {
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      .nav-links {
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .cta-section {
+        padding: 36px 20px;
+      }
+      .cta-section h2 {
+        font-size: 2rem;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .form-section {
+        padding: 32px 20px;
+      }
+      .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .form-actions .btn-primary,
+      .form-actions .btn-outline {
+        width: 100%;
+        justify-content: center;
+      }
+      .contact-info-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .contact-info-section {
+        padding: 28px 20px 32px;
+      }
+      .contact-info-item .whatsapp-number {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================= -->
+  <!-- HEADER                                       -->
+  <!-- ============================================= -->
+  <header role="banner">
+    <div class="container header-flex">
+      <div class="logo" role="img" aria-label="Ma Finance, gestion financière">
+        <i class="fas fa-chart-pie" aria-hidden="true"></i>
+        <span>Ma Finance</span>
+      </div>
+
+      <nav role="navigation" aria-label="Navigation principale">
+        <ul class="nav-links" role="menubar">
+          <li role="none"><a href="#" role="menuitem" tabindex="0">Particuliers</a></li>
+          <li role="none"><a href="#" role="menuitem" tabindex="0">Entreprises</a></li>
+          <li role="none"><a href="#" role="menuitem" tabindex="0">Solutions</a></li>
+          <li role="none"><a href="#" role="menuitem" tabindex="0">Tarifs</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <button class="btn-outline" tabindex="0" aria-label="Se connecter à votre compte">
+          <i class="fas fa-user-circle" aria-hidden="true"></i> Connexion
+        </button>
+        <button class="btn-primary" style="margin-left: 12px;" tabindex="0" aria-label="Démarrer l'essai gratuit">
+          Démarrer
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================= -->
+  <!-- MAIN                                         -->
+  <!-- ============================================= -->
+  <main id="main" role="main">
+
+    <!-- HERO -->
+    <section class="container hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <h1 id="hero-title">Maîtrisez vos finances, <span>pro & perso</span></h1>
+        <p>Une vision unifiée de votre santé financière. Suivez vos comptes, vos budgets et vos investissements en un seul endroit.</p>
+        <button class="btn-primary" tabindex="0" aria-label="Essayer gratuitement Ma Finance">
+          <i class="fas fa-rocket" aria-hidden="true"></i> Essayer gratuitement
+        </button>
+        <div class="hero-stats" role="list">
+          <div class="stat-item" role="listitem"><span class="stat-number">12k+</span><span class="stat-label">utilisateurs</span></div>
+          <div class="stat-item" role="listitem"><span class="stat-number">4.9</span><span class="stat-label">⭐ avis</span></div>
+          <div class="stat-item" role="listitem"><span class="stat-number">+35%</span><span class="stat-label">d'épargne moyenne</span></div>
+        </div>
+      </div>
+      <div class="hero-image" aria-hidden="true">
+        <i class="fas fa-wallet"></i>
+        <div class="badge"><i class="fas fa-shield-alt" aria-hidden="true"></i> Sécurisé & conforme RGPD</div>
+      </div>
+    </section>
+
+    <!-- SECTION : gestion entreprise + particulier -->
+    <section class="container" aria-labelledby="profiles-title">
+      <h2 id="profiles-title" class="section-title">Une solution pour chaque profil</h2>
+      <p class="section-subtitle">Ma Finance s'adapte à vos besoins, que vous gériez un portefeuille personnel ou les comptes de votre entreprise.</p>
+      <div class="grid-2col">
+        <article class="card" role="article" aria-labelledby="card-pro-title">
+          <div class="card-icon" aria-hidden="true"><i class="fas fa-user-tie"></i></div>
+          <span class="badge-pro">Entreprise</span>
+          <h3 id="card-pro-title">Gestion pro</h3>
+          <p>Suivi de trésorerie, facturation, prévisions, et reporting pour votre société.</p>
+          <ul>
+            <li><i class="fas fa-check-circle" aria-hidden="true"></i> Tableaux de bord personnalisés</li>
+            <li><i class="fas fa-check-circle" aria-hidden="true"></i> Export comptable (CSV, XLS)</li>
+            <li><i class="fas fa-check-circle" aria-hidden="true"></i> Alertes de seuil</li>
+          </ul>
+        </article>
+        <article class="card" role="article" aria-labelledby="card-perso-title">
+          <div class="card-icon" aria-hidden="true"><i class="fas fa-user"></i></div>
+          <span class="badge-pro" style="background: rgba(201, 168, 76, 0.10); color: #b8953a;">Particulier</span>
+          <h3 id="card-perso-title">Gestion perso</h3>
+          <p>Budget, épargne, suivi des dépenses et objectifs financiers à portée de main.</p>
+          <ul>
+            <li><i class="fas fa-check-circle" aria-hidden="true"></i> Catégorisation intelligente</li>
+            <li><i class="fas fa-check-circle" aria-hidden="true"></i> Objectifs d'épargne</li>
+            <li><i class="fas fa-check-circle" aria-hidden="true"></i> Analyse des tendances</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- DASHBOARD MOCK -->
+    <section class="container" style="padding-top: 0;" aria-labelledby="dashboard-title">
+      <div class="dashboard-mock" role="region" aria-label="Aperçu consolidé des finances">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap;">
+          <h3 id="dashboard-title" style="font-weight: 600; color: #0B1E33;"><i class="fas fa-chart-pie" style="color: #C9A84C;" aria-hidden="true"></i> Aperçu consolidé</h3>
+          <span style="background: #F0F2F5; padding: 6px 18px; border-radius: 40px; font-size: 0.8rem; color: #1A365D;"><i class="fas fa-sync-alt" aria-hidden="true"></i> Mis à jour à l'instant</span>
+        </div>
+        <div class="row" role="list">
+          <div class="dash-item" role="listitem"><span class="label">Solde total</span><div class="value">34 850 €</div><span class="change"><i class="fas fa-arrow-up" aria-hidden="true"></i> +2.4%</span></div>
+          <div class="dash-item" role="listitem"><span class="label">Revenus (mois)</span><div class="value">5 200 €</div><span class="change"><i class="fas fa-arrow-up" aria-hidden="true"></i> +8%</span></div>
+          <div class="dash-item" role="listitem"><span class="label">Dépenses</span><div class="value">3 150 €</div><span class="change" style="color: #dc2626;"><i class="fas fa-arrow-down" aria-hidden="true"></i> -1%</span></div>
+          <div class="dash-item" role="listitem"><span class="label">Épargne</span><div class="value">1 300 €</div><span class="change"><i class="fas fa-arrow-up" aria-hidden="true"></i> +12%</span></div>
+        </div>
+        <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <span style="background: rgba(43, 108, 176, 0.08); padding: 4px 16px; border-radius: 40px; font-size: 0.75rem; color: #1A365D;"><i class="fas fa-building" aria-hidden="true"></i> Compte pro : 12 400 €</span>
+          <span style="background: rgba(201, 168, 76, 0.10); padding: 4px 16px; border-radius: 40px; font-size: 0.75rem; color: #b8953a;"><i class="fas fa-home" aria-hidden="true"></i> Compte perso : 22 450 €</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- SECTION CONTACT – WHATSAPP & LOCALISATION    -->
+    <!-- ============================================= -->
+    <section class="container" aria-labelledby="contact-info-title">
+      <div class="contact-info-section">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 28px;">
+          <h2 id="contact-info-title" style="font-size: 2rem; font-weight: 700; color: #0B1E33;">
+            <i class="fas fa-phone" style="color: #C9A84C; margin-right: 12px;" aria-hidden="true"></i>Contactez-nous
+          </h2>
+          <span class="badge-international">
+            <i class="fas fa-globe" aria-hidden="true"></i> Disponible dans le monde entier
+          </span>
+        </div>
+
+        <div class="contact-info-grid">
+          <!-- WhatsApp -->
+          <div class="contact-info-item">
+            <h3><i class="fab fa-whatsapp" style="color: #25D366;" aria-hidden="true"></i> WhatsApp</h3>
+            <p>
+              <span class="contact-badge"><i class="fas fa-clock" aria-hidden="true"></i> Réponse sous 24h</span>
+            </p>
+            <p>
+              <span class="whatsapp-number">+226 64 33 04 50</span>
+            </p>
+            <p style="color: #475569;">
+              <i class="fas fa-map-pin" style="color: #C9A84C; margin-right: 6px;" aria-hidden="true"></i>
+              <span class="highlight">Banfora, Burkina Faso</span> — Notre équipe est basée à Banfora pour vous accompagner.
+            </p>
+            <a href="https://wa.me/22664330450" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" tabindex="0" aria-label="Nous contacter sur WhatsApp au 64 33 04 50">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i> Écrire sur WhatsApp
+            </a>
+          </div>
+
+          <!-- International & localisation -->
+          <div class="contact-info-item">
+            <h3><i class="fas fa-globe-africa" style="color: #C9A84C;" aria-hidden="true"></i> Accessible partout</h3>
+            <p>
+              <i class="fas fa-check-circle" style="color: #25D366; margin-right: 6px;" aria-hidden="true"></i>
+              <span class="highlight">Ma Finance est utilisable dans tous les pays.</span>
+            </p>
+            <p>
+              Que vous soyez à Banfora, à Ouagadougou, à Paris, à New York ou à Tokyo, 
+              notre plateforme vous accompagne où que vous soyez.
+            </p>
+            <p style="margin-top: 8px; font-size: 0.95rem; color: #64748b;">
+              <i class="fas fa-wifi" style="color: #2B6CB0; margin-right: 6px;" aria-hidden="true"></i>
+              Une connexion internet suffit pour piloter vos finances.
+            </p>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px;">
+              <span style="background: rgba(201, 168, 76, 0.08); padding: 4px 14px; border-radius: 40px; font-size: 0.75rem; color: #b8953a;">
+                <i class="fas fa-credit-card" aria-hidden="true"></i> Paiements sécurisés
+              </span>
+              <span style="background: rgba(43, 108, 176, 0.08); padding: 4px 14px; border-radius: 40px; font-size: 0.75rem; color: #1A365D;">
+                <i class="fas fa-language" aria-hidden="true"></i> Multi-langues
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FONCTIONNALITÉS -->
+    <section class="container" aria-labelledby="features-title">
+      <h2 id="features-title" class="section-title">Fonctionnalités clés</h2>
+      <p class="section-subtitle">Des outils puissants pour piloter vos finances en toute simplicité.</p>
+      <div class="grid-2col">
+        <article class="card" role="article" aria-labelledby="feat-1"><div class="card-icon" aria-hidden="true"><i class="fas fa-robot"></i></div><h3 id="feat-1">Catégorisation IA</h3><p>Automatisez le classement de vos transactions pour une vue claire.</p></article>
+        <article class="card" role="article" aria-labelledby="feat-2"><div class="card-icon" aria-hidden="true"><i class="fas fa-file-invoice"></i></div><h3 id="feat-2">Facturation pro</h3><p>Générez et suivez vos factures en ligne, avec relance automatique.</p></article>
+        <article class="card" role="article" aria-labelledby="feat-3"><div class="card-icon" aria-hidden="true"><i class="fas fa-chart-simple"></i></div><h3 id="feat-3">Rapports personnalisés</h3><p>Créez des rapports sur mesure pour votre entreprise ou votre budget.</p></article>
+        <article class="card" role="article" aria-labelledby="feat-4"><div class="card-icon" aria-hidden="true"><i class="fas fa-mobile-alt"></i></div><h3 id="feat-4">Application mobile</h3><p>Accédez à vos données partout, synchronisation en temps réel.</p></article>
+      </div>
+    </section>
+
+    <!-- TÉMOIGNAGES -->
+    <section class="container" style="padding-top: 0;" aria-labelledby="testimonials-title">
+      <h2 id="testimonials-title" class="section-title">Ils nous font confiance</h2>
+      <div class="testimonial-grid">
+        <blockquote class="testimonial-card">
+          <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
+          <p>“Ma Finance m'a permis de suivre mes comptes pro et perso sans me prendre la tête. Un vrai gain de temps.”</p>
+          <footer><cite class="author">Marie D.</cite><div class="role">Dirigeante PME</div></footer>
+        </blockquote>
+        <blockquote class="testimonial-card">
+          <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
+          <p>“Je gère mon budget familial et mes investissements en toute sérénité. L'interface est limpide.”</p>
+          <footer><cite class="author">Thomas L.</cite><div class="role">Particulier</div></footer>
+        </blockquote>
+        <blockquote class="testimonial-card">
+          <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
+          <p>“Les rapports financiers pour mon entreprise sont devenus un jeu d'enfant. Je recommande.”</p>
+          <footer><cite class="author">Sophie R.</cite><div class="role">Consultante</div></footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- FORMULAIRE DE CONTACT                        -->
+    <!-- ============================================= -->
+    <section class="container" id="contact" style="padding-top: 0;" aria-labelledby="contact-title">
+      <div class="form-section">
+        <h2 id="contact-title" style="font-size: 2rem; font-weight: 700; margin-bottom: 8px; color: #0B1E33;">
+          <i class="fas fa-paper-plane" style="color: #C9A84C; margin-right: 12px;" aria-hidden="true"></i>Envoyez-nous un message
+        </h2>
+        <p style="color: #475569; margin-bottom: 32px;">Une question ? Notre équipe vous répond sous 24h.</p>
+
+        <form id="contactForm" novalidate aria-label="Formulaire de contact">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name"><i class="fas fa-user" aria-hidden="true"></i> Nom complet</label>
+              <input type="text" id="name" name="name" placeholder="Jean Dupont" required aria-required="true" tabindex="0" />
+              <span class="hint">Votre nom et prénom</span>
+            </div>
+            <div class="form-group">
+              <label for="email"><i class="fas fa-envelope" aria-hidden="true"></i> Adresse email</label>
+              <input type="email" id="email" name="email" placeholder="jean@exemple.fr" required aria-required="true" tabindex="0" />
+              <span class="hint">Nous vous répondrons à cette adresse</span>
+            </div>
+            <div class="form-group">
+              <label for="phone"><i class="fas fa-phone" aria-hidden="true"></i> Téléphone</label>
+              <input type="tel" id="phone" name="phone" placeholder="+33 6 12 34 56 78" tabindex="0" />
+              <span class="hint">Optionnel, pour un rappel rapide</span>
+            </div>
+            <div class="form-group">
+              <label for="service"><i class="fas fa-tag" aria-hidden="true"></i> Service concerné</label>
+              <select id="service" name="service" tabindex="0">
+                <option value="particulier">Particulier</option>
+                <option value="entreprise">Entreprise</option>
+                <option value="partenariat">Partenariat</option>
+                <option value="support">Support technique</option>
+                <option value="autre">Autre</option>
+              </select>
+              <span class="hint">Sélectionnez le sujet principal</span>
+            </div>
+            <div class="form-group full-width">
+              <label for="message"><i class="fas fa-comment" aria-hidden="true"></i> Votre message</label>
+              <textarea id="message" name="message" placeholder="Décrivez votre demande ou votre projet..." required aria-required="true" tabindex="0"></textarea>
+              <span class="hint">Détaillez votre demande pour un accompagnement personnalisé</span>
+            </div>
+            <div class="form-actions">
+              <button type="reset" class="btn-outline" tabindex="0"><i class="fas fa-eraser" aria-hidden="true"></i> Effacer</button>
+              <button type="submit" class="btn-primary" tabindex="0"><i class="fas fa-paper-plane" aria-hidden="true"></i> Envoyer</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="container" aria-labelledby="cta-title">
+      <div class="cta-section">
+        <h2 id="cta-title">Prêt à piloter vos finances ?</h2>
+        <p>Rejoignez des milliers d'utilisateurs qui ont simplifié leur gestion financière.</p>
+        <button class="btn-primary" tabindex="0" aria-label="Créer mon compte Ma Finance"><i class="fas fa-arrow-right" aria-hidden="true"></i> Créer mon compte</button>
+        <div style="margin-top: 24px; color: #94a3b8; font-size: 0.9rem;"><i class="fas fa-lock" aria-hidden="true"></i> Essai gratuit 14 jours · Sans engagement</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================= -->
+  <!-- FOOTER                                       -->
+  <!-- ============================================= -->
+  <footer role="contentinfo">
+    <div class="container footer-flex">
+      <div><span style="font-weight: 600; color: #0B1E33;">Ma Finance</span> © 2026</div>
+      <ul class="footer-links" role="list">
+        <li role="listitem"><a href="#" tabindex="0">Mentions</a></li>
+        <li role="listitem"><a href="#" tabindex="0">Confidentialité</a></li>
+        <li role="listitem"><a href="#" tabindex="0">Contact</a></li>
+        <li role="listitem"><a href="#" tabindex="0">Aide</a></li>
+      </ul>
+      <div class="social">
+        <i class="fab fa-twitter" tabindex="0" role="link" aria-label="Twitter"></i>
+        <i class="fab fa-linkedin-in" tabindex="0" role="link" aria-label="LinkedIn"></i>
+        <i class="fab fa-github" tabindex="0" role="link" aria-label="GitHub"></i>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================= -->
+  <!-- TOAST                                        -->
+  <!-- ============================================= -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <i class="fas fa-check-circle" aria-hidden="true"></i>
+    <span>Votre message a bien été envoyé !</span>
+  </div>
+
+  <!-- ============================================= -->
+  <!-- JAVASCRIPT (vanilla)                         -->
+  <!-- ============================================= -->
+  <script>
+    (function() {
+      // ----- compteurs animés (statistiques) -----
+      const statNumbers = document.querySelectorAll('.stat-number');
+      if (statNumbers.length) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const el = entry.target;
+              const text = el.textContent;
+              const numeric = parseFloat(text.replace(/[^0-9.]/g, ''));
+              if (!isNaN(numeric) && numeric > 0) {
+                let current = 0;
+                const step = Math.ceil(numeric / 40);
+                const interval = setInterval(() => {
+                  current += step;
+                  if (current >= numeric) {
+                    el.textContent = text.includes('+') ? numeric + '+' : numeric.toString() + (text.includes('k') ? 'k' : '');
+                    clearInterval(interval);
+                  } else {
+                    el.textContent = current + (text.includes('k') ? 'k' : '');
+                  }
+                }, 30);
+              }
+              observer.unobserve(el);
+            }
+          });
+        }, { threshold: 0.3 });
+        statNumbers.forEach(num => observer.observe(num));
+      }
+
+      // ----- GESTION DU FORMULAIRE -----
+      const form = document.getElementById('contactForm');
+      const toast = document.getElementById('toast');
+
+      function showToast() {
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 4000);
+      }
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const service = document.getElementById('service').value;
+        const message = document.getElementById('message').value.trim();
+
+        if (!name || !email || !message) {
+          alert('Veuillez remplir tous les champs obligatoires (nom, email, message).');
+          return;
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+          alert('Veuillez entrer une adresse email valide.');
+          return;
+        }
+
+        console.log('📨 Données du formulaire :', { name, email, phone, service, message });
+        showToast();
+        form.reset();
+      });
+
+      toast.addEventListener('click', function() {
+        toast.classList.remove('show');
+      });
+
+      // Navigation clavier pour les icônes sociales
+      document.querySelectorAll('.social i').forEach(icon => {
+        icon.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            this.click();
+          }
+        });
+      });
+
+      console.log('🟦 Ma Finance — contact WhatsApp et international');
+    })();
+  </script>
+</body>
+</html>
